@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       "@type": "ListItem",
       position: idx + 1,
       name: p.title,
-      url: `/products/${p.asin}`,
+      url: `/products/${p.slug || p.asin}`,
     })),
   };
 

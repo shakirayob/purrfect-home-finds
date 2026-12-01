@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const productUrls: MetadataRoute.Sitemap = siteData.products.map((p) => ({
-    url: `${baseUrl}/products/${p.asin}`,
+    url: `${baseUrl}/products/${p.slug || p.asin}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.8,

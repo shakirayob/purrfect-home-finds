@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ExternalLink, ShieldCheck, Star, ThumbsUp, AlertCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  ShieldCheck,
+  Star,
+  ThumbsUp,
+  AlertCircle,
+  HelpCircle,
+} from "lucide-react";
 import siteData from "@/data/products.json";
 
+function findProduct(slugOrAsin: string) {
+  const key = slugOrAsin.toLowerCase();
+  return siteData.products.find(
+    (p) =>
+      (p.slug && p.slug.toLowerCase() === key) ||
+      p.asin.toLowerCase() === key
+  );
+}
+
 export function generateStaticParams() {
-  return siteData.products.map((p) => ({ asin: p.asin }));
+  return siteData.products.map((p) => ({ asin: p.slug || p.asin }));
 }
 
 export async function generateMetadata({
@@ -14,15 +32,17 @@ export async function generateMetadata({
   params: Promise<{ asin: string }>;
 }): Promise<Metadata> {
   const { asin } = await params;
-  const product = siteData.products.find(
-    (p) => p.asin.toUpperCase() === asin.toUpperCase()
-  );
+  const product = findProduct(asin);
   if (!product) return { title: siteData.brandName };
 
-  const desc = product.features[0] || siteData.tagline;
+  const desc = product.reviewSummary || product.features[0] || siteData.tagline;
+  const canonicalSlug = product.slug || product.asin;
   return {
     title: `${product.title} — Honest Review & Highlights | ${siteData.brandName}`,
     description: desc.slice(0, 155),
+    alternates: {
+      canonical: `https://purrfect-home-finds.vercel.app/products/${canonicalSlug}`,
+    },
     openGraph: {
       title: product.title,
       description: desc.slice(0, 155),
@@ -37,31 +57,51 @@ export default async function ProductSeoPage({
   params: Promise<{ asin: string }>;
 }) {
   const { asin } = await params;
-  const product = siteData.products.find(
-    (p) => p.asin.toUpperCase() === asin.toUpperCase()
-  );
+  const product = findProduct(asin);
   if (!product) notFound();
 
   const related = siteData.products
     .filter((p) => p.asin !== product.asin)
     .slice(0, 3);
 
-  const jsonLd = {
+  const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
     image: product.image,
     brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
-    description: product.features.join(" "),
+    description: product.reviewSummary || product.features.join(" "),
     sku: product.asin,
   };
+
+  const faqJsonLd =
+    product.faqs && product.faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: product.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: f.a,
+            },
+          })),
+        }
+      : null;
 
   return (
     <div className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       <nav className="bg-stone-950 text-stone-100 px-5 py-4 sticky top-0 z-30 border-b border-stone-800">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
@@ -103,8 +143,8 @@ export default async function ProductSeoPage({
               <h1 className="text-2xl md:text-3xl font-extrabold text-stone-900 leading-tight">
                 {product.title}
               </h1>
-              <p className="text-sm text-stone-600 leading-relaxed">
-                {product.features[0] || siteData.tagline}
+              <p className="text-sm md:text-base text-stone-600 leading-relaxed">
+                {product.reviewSummary || product.features[0]}
               </p>
               <div className="bg-amber-50 border border-amber-200/80 text-amber-950 text-xs font-medium px-3.5 py-2.5 rounded-xl flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
@@ -131,11 +171,30 @@ export default async function ProductSeoPage({
           </div>
         </article>
 
+        {product.aiImages && product.aiImages.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="text-xl font-extrabold text-stone-900">
+              Real-Home Inspiration
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {product.aiImages.map((imgUrl, idx) => (
+                <div key={idx} className="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
+                  <img
+                    src={imgUrl}
+                    alt={`${product.title} lifestyle view ${idx + 1}`}
+                    className="w-full h-80 object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-8 space-y-8">
             <div className="bg-white border border-stone-200 rounded-3xl p-8 space-y-4">
               <h2 className="text-xl font-extrabold text-stone-900">
-                Why Pet Owners Love This Pick
+                Key Features &amp; Real-World Benefits
               </h2>
               <ul className="space-y-3.5">
                 {product.features.map((feat, i) => (
@@ -150,24 +209,39 @@ export default async function ProductSeoPage({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-6 space-y-3">
                 <h3 className="font-bold text-emerald-900 text-sm uppercase tracking-wider flex items-center gap-2">
-                  <ThumbsUp className="w-4 h-4" /> What Stands Out
+                  <ThumbsUp className="w-4 h-4" /> Best For
                 </h3>
-                <ul className="space-y-2 text-sm text-emerald-950/80">
-                  <li>• High buyer satisfaction in {product.category || siteData.niche}</li>
-                  <li>• Built for everyday durability and ease of use</li>
-                  <li>• Multiple options/sizes available directly on Amazon</li>
-                </ul>
+                <p className="text-sm text-emerald-950/85 leading-relaxed">
+                  {product.bestFor || `Everyday upgrades in ${product.category || siteData.niche}.`}
+                </p>
               </div>
               <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-6 space-y-3">
                 <h3 className="font-bold text-amber-900 text-sm uppercase tracking-wider flex items-center gap-2">
                   <AlertCircle className="w-4 h-4" /> Before You Buy
                 </h3>
                 <ul className="space-y-2 text-sm text-amber-950/80">
-                  <li>• Check exact sizing &amp; pack count on the Amazon listing</li>
-                  <li>• Prices and stock can vary by color or bundle</li>
+                  <li>• Verify sizing, flavor, or pack count directly on Amazon</li>
+                  <li>• Stock &amp; bundle deals vary by seller</li>
                 </ul>
               </div>
             </div>
+
+            {product.faqs && product.faqs.length > 0 && (
+              <div className="bg-white border border-stone-200 rounded-3xl p-8 space-y-5">
+                <h2 className="text-xl font-extrabold text-stone-900 flex items-center gap-2">
+                  <HelpCircle className="w-5 h-5 text-amber-600" />
+                  Frequently Asked Questions
+                </h2>
+                <div className="space-y-4">
+                  {product.faqs.map((item, idx) => (
+                    <div key={idx} className="border-b border-stone-100 last:border-0 pb-4 last:pb-0">
+                      <h3 className="font-bold text-stone-900 text-sm md:text-base">{item.q}</h3>
+                      <p className="text-sm text-stone-600 mt-1 leading-relaxed">{item.a}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <aside className="md:col-span-4 space-y-5">
@@ -179,7 +253,7 @@ export default async function ProductSeoPage({
                 Worth It for {siteData.niche}?
               </h3>
               <p className="text-sm text-stone-300 leading-relaxed">
-                If you want a reliable, top-rated upgrade in {product.category || siteData.niche}, this {product.brand || "featured"} pick is one of the strongest performers on Amazon.
+                {product.bestFor || `A reliable, top-rated choice in ${product.category || siteData.niche}.`}
               </p>
               <a
                 href={product.affiliateUrl}
@@ -202,7 +276,7 @@ export default async function ProductSeoPage({
             {related.map((item) => (
               <Link
                 key={item.asin}
-                href={`/products/${item.asin}`}
+                href={`/products/${item.slug || item.asin}`}
                 className="bg-white border border-stone-200 rounded-2xl p-5 hover:shadow-md transition flex flex-col justify-between gap-4"
               >
                 <div className="h-36 flex items-center justify-center">
