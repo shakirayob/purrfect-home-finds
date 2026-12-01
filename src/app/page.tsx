@@ -162,8 +162,8 @@ function DirectoryContent() {
                 </div>
 
                 <div className="flex items-center justify-between pt-2 border-t border-stone-100">
-                  <span className="text-lg font-extrabold text-stone-900">
-                    {product.price || "Check Price"}
+                  <span className="text-sm font-bold text-stone-700">
+                    Check Current Price
                   </span>
                   <span className="text-xs font-semibold text-amber-700 group-hover:underline">
                     View Details →
@@ -235,11 +235,9 @@ function DirectoryContent() {
                 <h2 className="text-xl font-bold text-stone-900 leading-snug">
                   {selectedProduct.title}
                 </h2>
-                {selectedProduct.price && (
-                  <div className="text-2xl font-extrabold text-stone-900">
-                    {selectedProduct.price}
-                  </div>
-                )}
+                <div className="text-xs font-semibold text-stone-500">
+                  Live price &amp; availability shown directly on Amazon
+                </div>
                 <ul className="space-y-2.5 pt-2">
                   {selectedProduct.features.slice(0, 4).map((feat, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-stone-600">
