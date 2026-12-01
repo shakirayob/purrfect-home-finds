@@ -24,7 +24,6 @@ function DirectoryContent() {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [activeImgIdx, setActiveImgIdx] = useState(0);
 
   const products = siteData.products as Product[];
 
@@ -44,7 +43,6 @@ function DirectoryContent() {
       );
       if (found) {
         setSelectedProduct(found);
-        setActiveImgIdx(0);
       }
     }
   }, [searchParams, products]);
@@ -64,7 +62,6 @@ function DirectoryContent() {
 
   function openModal(product: Product) {
     setSelectedProduct(product);
-    setActiveImgIdx(0);
     router.replace(`/?p=${product.asin}`, { scroll: false });
   }
 
@@ -192,34 +189,14 @@ function DirectoryContent() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="bg-stone-50 p-6 flex flex-col items-center justify-center gap-4 border-b md:border-b-0 md:border-r border-stone-200">
+            <div className="bg-stone-50 p-6 flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-200">
               <div className="h-72 w-full flex items-center justify-center">
                 <img
-                  src={
-                    selectedProduct.images?.[activeImgIdx] ||
-                    selectedProduct.image
-                  }
+                  src={selectedProduct.image}
                   alt={selectedProduct.title}
                   className="max-h-full max-w-full object-contain"
                 />
               </div>
-              {selectedProduct.images && selectedProduct.images.length > 1 && (
-                <div className="flex gap-2 overflow-x-auto max-w-full py-1">
-                  {selectedProduct.images.slice(0, 6).map((img, idx) => (
-                    <button
-                      key={img}
-                      onClick={() => setActiveImgIdx(idx)}
-                      className={`w-14 h-14 rounded-xl border p-1 bg-white shrink-0 ${
-                        idx === activeImgIdx
-                          ? "border-amber-500 ring-2 ring-amber-200"
-                          : "border-stone-200"
-                      }`}
-                    >
-                      <img src={img} alt="" className="w-full h-full object-contain" />
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
 
             <div className="p-6 md:p-8 flex flex-col justify-between space-y-6">
