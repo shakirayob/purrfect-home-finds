@@ -15,6 +15,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const products = siteData.products;
   const featured = products[0];
+  const topRated = [...products]
+    .filter((p) => p.rating && p.reviewCount)
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviewCount || 0) - (a.reviewCount || 0))
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900">
@@ -54,11 +58,11 @@ export default function HomePage() {
               href={`/products/${featured.slug || featured.asin}`}
               className="lg:col-span-5 bg-stone-900 border border-stone-800 rounded-3xl p-6 flex items-center gap-5 hover:border-amber-500/50 transition group"
             >
-              <div className="w-28 h-28 bg-white rounded-2xl p-2.5 shrink-0 flex items-center justify-center">
+              <div className="w-28 h-28 bg-white rounded-2xl overflow-hidden shrink-0 flex items-center justify-center">
                 <img
-                  src={featured.image}
-                  alt={featured.title}
-                  className="max-h-full max-w-full object-contain"
+                  src={featured.aiImages?.[0] || featured.image}
+                  alt={featured.aiImages?.[0] && featured.aiImageAlt ? featured.aiImageAlt : featured.title}
+                  className={featured.aiImages?.[0] ? "w-full h-full object-cover" : "max-h-full max-w-full object-contain p-2.5"}
                 />
               </div>
               <div className="space-y-2">
@@ -79,8 +83,49 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-5 py-10 space-y-16">
+        {topRated.length > 0 && (
+          <section aria-label="Top Rated by Cat Owners" className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-extrabold text-stone-900 tracking-tight flex items-center gap-2">
+                <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+                Top Rated by Cat Owners
+              </h2>
+              <span className="text-xs font-medium text-stone-500">
+                Verified Amazon Buyer Ratings · #ad
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {topRated.map((item) => (
+                <Link
+                  key={item.asin}
+                  href={`/products/${item.slug || item.asin}`}
+                  className="bg-white border border-stone-200/90 rounded-2xl p-4 flex items-center gap-4 hover:border-amber-400 hover:shadow-md transition"
+                >
+                  <div className="w-16 h-20 rounded-xl overflow-hidden bg-stone-100 shrink-0 flex items-center justify-center">
+                    <img
+                      src={item.aiImages?.[0] || item.image}
+                      alt={item.aiImages?.[0] && item.aiImageAlt ? item.aiImageAlt : item.title}
+                      className={item.aiImages?.[0] ? "w-full h-full object-cover" : "max-h-full max-w-full object-contain p-1.5"}
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    <div className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                      <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                      {item.rating?.toFixed(1)} ({item.reviewCount?.toLocaleString("en-US")})
+                    </div>
+                    <h3 className="text-sm font-bold text-stone-900 line-clamp-2 leading-snug">
+                      {item.title.split(/[|,(]/)[0].trim()}
+                    </h3>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <ProductDirectoryGrid products={products} />
 
+        {/* Editorial SEO Buying Guide */}
         <section className="bg-white border border-stone-200 rounded-3xl p-8 md:p-12 space-y-6">
           <h2 className="text-2xl md:text-3xl font-extrabold text-stone-900">
             How to Choose the Best {siteData.niche} for Your Home

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Tag, ArrowRight } from "lucide-react";
+import { Search, Tag, ArrowRight, Star } from "lucide-react";
 
 export interface DirectoryProduct {
   asin: string;
@@ -12,6 +12,11 @@ export interface DirectoryProduct {
   category?: string;
   badge?: string;
   image: string;
+  aiImages?: string[];
+  aiImageAlt?: string;
+  rating?: number;
+  reviewCount?: number;
+  boughtPastMonth?: string;
   features: string[];
 }
 
@@ -76,22 +81,32 @@ export default function ProductDirectoryGrid({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.map((product) => {
           const href = `/products/${product.slug || product.asin}`;
+          const heroImg = product.aiImages?.[0] || product.image;
+          const isLifestyle = Boolean(product.aiImages?.[0]);
+          const altText = (isLifestyle && product.aiImageAlt) ? product.aiImageAlt : product.title;
           return (
             <Link
               key={product.asin}
               href={href}
               className="group bg-white border border-stone-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col"
             >
-              <div className="relative h-64 bg-white p-7 flex items-center justify-center border-b border-stone-100">
+              <div className={`relative h-72 bg-white flex items-center justify-center border-b border-stone-100 overflow-hidden ${isLifestyle ? "" : "p-7"}`}>
                 {product.badge && (
-                  <span className="absolute top-4 left-4 bg-stone-900 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
+                  <span className="absolute top-4 left-4 z-10 bg-stone-900/90 backdrop-blur-sm text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
                     {product.badge}
                   </span>
                 )}
+                {product.rating && (
+                  <span className="absolute top-4 right-4 z-10 bg-white/95 backdrop-blur-sm border border-stone-200 text-stone-900 text-[11px] font-bold px-2.5 py-1 rounded-full inline-flex items-center gap-1 shadow-xs">
+                    <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                    {product.rating.toFixed(1)}
+                    {product.reviewCount ? ` (${product.reviewCount >= 1000 ? `${(product.reviewCount / 1000).toFixed(1)}k` : product.reviewCount})` : ""}
+                  </span>
+                )}
                 <img
-                  src={product.image}
-                  alt={product.title}
-                  className="max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"
+                  src={heroImg}
+                  alt={altText}
+                  className={isLifestyle ? "w-full h-full object-cover group-hover:scale-105 transition duration-300" : "max-h-full max-w-full object-contain group-hover:scale-105 transition duration-300"}
                 />
               </div>
               <div className="p-6 flex-1 flex flex-col justify-between space-y-4">

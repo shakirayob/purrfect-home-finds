@@ -3,19 +3,49 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
+  Check,
   CheckCircle2,
   ExternalLink,
+  Quote,
   ShieldCheck,
   Star,
-  ThumbsUp,
-  AlertCircle,
-  HelpCircle,
+  X,
 } from "lucide-react";
 import siteData from "@/data/products.json";
+import {
+  FaqAccordion,
+  UseCaseSwitcher,
+} from "@/components/ProductInteractiveSections";
 
-function findProduct(slugOrAsin: string) {
+type ProductRecord = (typeof siteData.products)[number] & {
+  aiImageAlt?: string;
+  rating?: number;
+  reviewCount?: number;
+  boughtPastMonth?: string;
+  primeEligible?: boolean;
+  problemVsSolution?: {
+    typicalLabel: string;
+    typicalPainPoints: string[];
+    pickLabel: string;
+    whyThisWorks: string[];
+  };
+  useCaseTabs?: Array<{
+    tabLabel: string;
+    eyebrow: string;
+    title: string;
+    description: string;
+  }>;
+  buyerHighlights?: Array<{
+    quote: string;
+    tag: string;
+    stars: number;
+  }>;
+};
+
+function findProduct(slugOrAsin: string): ProductRecord | undefined {
   const key = slugOrAsin.toLowerCase();
-  return siteData.products.find(
+  return (siteData.products as ProductRecord[]).find(
     (p) =>
       (p.slug && p.slug.toLowerCase() === key) ||
       p.asin.toLowerCase() === key
@@ -37,8 +67,12 @@ export async function generateMetadata({
 
   const desc = product.reviewSummary || product.features[0] || siteData.tagline;
   const canonicalSlug = product.slug || product.asin;
+  const ogImg = product.aiImages?.[0]
+    ? `https://purrfect-home-finds.vercel.app${product.aiImages[0]}`
+    : product.image;
+
   return {
-    title: `${product.title} — Honest Review & Highlights | ${siteData.brandName}`,
+    title: `${product.title} — Honest Review & Buyer Highlights | ${siteData.brandName}`,
     description: desc.slice(0, 155),
     alternates: {
       canonical: `https://purrfect-home-finds.vercel.app/products/${canonicalSlug}`,
@@ -46,7 +80,9 @@ export async function generateMetadata({
     openGraph: {
       title: product.title,
       description: desc.slice(0, 155),
-      images: product.image ? [product.image] : [],
+      images: ogImg
+        ? [{ url: ogImg, alt: product.aiImageAlt || product.title }]
+        : [],
     },
   };
 }
@@ -60,19 +96,37 @@ export default async function ProductSeoPage({
   const product = findProduct(asin);
   if (!product) notFound();
 
-  const related = siteData.products
+  const related = (siteData.products as ProductRecord[])
     .filter((p) => p.asin !== product.asin)
     .slice(0, 3);
 
-  const productJsonLd = {
+  const hasAiHero = Boolean(product.aiImages && product.aiImages.length > 0);
+  const heroSrc = hasAiHero ? product.aiImages![0] : product.image;
+  const heroAlt =
+    hasAiHero && product.aiImageAlt ? product.aiImageAlt : product.title;
+  const shortTitle = product.title.split(/[|,(]/)[0].trim();
+
+  const productJsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
-    image: product.image,
+    image: hasAiHero
+      ? `https://purrfect-home-finds.vercel.app${product.aiImages![0]}`
+      : product.image,
     brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
     description: product.reviewSummary || product.features.join(" "),
     sku: product.asin,
   };
+
+  if (product.rating && product.reviewCount) {
+    productJsonLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: product.rating,
+      reviewCount: product.reviewCount,
+      bestRating: 5,
+      worstRating: 1,
+    };
+  }
 
   const faqJsonLd =
     product.faqs && product.faqs.length > 0
@@ -91,7 +145,7 @@ export default async function ProductSeoPage({
       : null;
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F2] text-stone-900 flex flex-col pb-24 sm:pb-0">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
@@ -103,200 +157,383 @@ export default async function ProductSeoPage({
         />
       )}
 
-      <nav className="bg-stone-950 text-stone-100 px-5 py-4 sticky top-0 z-30 border-b border-stone-800">
-        <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:underline"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            All {siteData.niche} Reviews
-          </Link>
-          <span className="text-xs font-medium text-stone-400">{siteData.brandName}</span>
-        </div>
-      </nav>
-
-      <main className="flex-1 max-w-5xl w-full mx-auto px-5 py-10 space-y-12">
-        <article className="bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-5 bg-white p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-stone-100">
-            <img
-              src={product.image}
-              alt={product.title}
-              className="max-h-80 max-w-full object-contain"
-            />
+      {/* Sticky Top Header */}
+      <header className="bg-white/90 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-stone-900 hover:text-amber-700 transition truncate"
+            >
+              <ArrowLeft className="w-4 h-4 shrink-0 text-amber-600" />
+              <span className="truncate">{siteData.brandName}</span>
+            </Link>
+            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-stone-600">
+              #ad · Amazon Associate
+            </span>
           </div>
 
-          <div className="md:col-span-7 p-8 md:p-10 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
-                <span className="text-amber-700">{product.brand || "Featured"}</span>
-                {product.badge && (
-                  <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full">
-                    <Star className="w-3 h-3 fill-amber-600 text-amber-600" />
-                    {product.badge}
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-xs transition shrink-0"
+          >
+            Check on Amazon
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </header>
+
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 py-8 md:py-12 space-y-12">
+        {/* Benefit-Led Hero */}
+        <article className="bg-white border border-stone-200/90 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          <div className="lg:col-span-7 p-7 md:p-10 lg:p-12 flex flex-col justify-between space-y-7">
+            <div className="space-y-5">
+              {/* Social Proof Pills */}
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                {product.boughtPastMonth && (
+                  <span className="inline-flex items-center gap-1.5 bg-amber-100/90 text-amber-950 px-3 py-1 rounded-full">
+                    🔥 {product.boughtPastMonth}
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 px-3 py-0.5 rounded-full">
-                  High Demand
-                </span>
+                {product.rating && (
+                  <span className="inline-flex items-center gap-1 bg-stone-100 text-stone-900 px-3 py-1 rounded-full">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                    {product.rating.toFixed(1)}/5
+                    {product.reviewCount
+                      ? ` (${product.reviewCount.toLocaleString("en-US")} Reviews)`
+                      : ""}
+                  </span>
+                )}
+                {product.primeEligible && (
+                  <span className="inline-flex items-center gap-1 bg-emerald-100/80 text-emerald-900 px-3 py-1 rounded-full">
+                    ✓ Prime Eligible
+                  </span>
+                )}
+                {!product.primeEligible && product.badge && (
+                  <span className="inline-flex items-center gap-1 bg-emerald-100/80 text-emerald-900 px-3 py-1 rounded-full">
+                    ✓ {product.badge}
+                  </span>
+                )}
               </div>
-              <h1 className="text-2xl md:text-3xl font-extrabold text-stone-900 leading-tight">
-                {product.title}
-              </h1>
-              <p className="text-sm md:text-base text-stone-600 leading-relaxed">
-                {product.reviewSummary || product.features[0]}
-              </p>
-              <div className="bg-amber-50 border border-amber-200/80 text-amber-950 text-xs font-medium px-3.5 py-2.5 rounded-xl flex items-start gap-2">
-                <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                <span>
-                  Heads up: Popular sizes &amp; multi-packs sell out or change price frequently on Amazon — check today&apos;s live availability.
-                </span>
+
+              <div className="space-y-3">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-amber-700">
+                  {product.brand || "Featured"} · {product.category || siteData.niche}
+                </p>
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-stone-900 tracking-tight leading-[1.15]">
+                  {shortTitle}
+                </h1>
+                <p className="text-base text-stone-600 leading-relaxed">
+                  {product.reviewSummary || product.features[0]}
+                </p>
               </div>
-            </div>
 
-            <div className="space-y-2.5 pt-2">
-              <a
-                href={product.affiliateUrl}
-                target="_blank"
-                rel="noopener noreferrer nofollow sponsored"
-                className="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-4 px-6 rounded-2xl text-sm shadow-md transition"
-              >
-                Check Today&apos;s Price &amp; Stock on Amazon
-                <ExternalLink className="w-4 h-4" />
-              </a>
-              <p className="text-[11px] text-stone-400 text-center">
-                #ad • As an Amazon Associate I earn from qualifying purchases.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        {product.aiImages && product.aiImages.length > 0 && (
-          <section className="space-y-4">
-            <h2 className="text-xl font-extrabold text-stone-900">
-              Real-Home Inspiration
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {product.aiImages.map((imgUrl, idx) => (
-                <div key={idx} className="rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-sm">
-                  <img
-                    src={imgUrl}
-                    alt={`${product.title} lifestyle view ${idx + 1}`}
-                    className="w-full h-80 object-cover"
-                  />
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          <div className="md:col-span-8 space-y-8">
-            <div className="bg-white border border-stone-200 rounded-3xl p-8 space-y-4">
-              <h2 className="text-xl font-extrabold text-stone-900">
-                Key Features &amp; Real-World Benefits
-              </h2>
-              <ul className="space-y-3.5">
-                {product.features.map((feat, i) => (
-                  <li key={i} className="flex items-start gap-3 text-sm md:text-base text-stone-700 leading-relaxed">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+              {/* 3 Checkmark Feature Bullets */}
+              <ul className="space-y-2.5 pt-1">
+                {product.features.slice(0, 3).map((feat, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-2.5 text-sm text-stone-700 leading-relaxed"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-1" />
                     <span>{feat}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-6 space-y-3">
-                <h3 className="font-bold text-emerald-900 text-sm uppercase tracking-wider flex items-center gap-2">
-                  <ThumbsUp className="w-4 h-4" /> Best For
-                </h3>
-                <p className="text-sm text-emerald-950/85 leading-relaxed">
-                  {product.bestFor || `Everyday upgrades in ${product.category || siteData.niche}.`}
-                </p>
-              </div>
-              <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-6 space-y-3">
-                <h3 className="font-bold text-amber-900 text-sm uppercase tracking-wider flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4" /> Before You Buy
-                </h3>
-                <ul className="space-y-2 text-sm text-amber-950/80">
-                  <li>• Verify sizing, flavor, or pack count directly on Amazon</li>
-                  <li>• Stock &amp; bundle deals vary by seller</li>
-                </ul>
-              </div>
+            <div className="space-y-3 pt-2">
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-4 px-6 rounded-2xl text-base shadow-md transition"
+              >
+                Check Today&apos;s Price on Amazon
+                <ExternalLink className="w-4 h-4" />
+              </a>
+              <p className="text-xs text-stone-500 text-center">
+                Check live stock, bundle options &amp; Prime shipping · #ad As an Amazon Associate I earn from qualifying purchases.
+              </p>
             </div>
+          </div>
 
-            {product.faqs && product.faqs.length > 0 && (
-              <div className="bg-white border border-stone-200 rounded-3xl p-8 space-y-5">
-                <h2 className="text-xl font-extrabold text-stone-900 flex items-center gap-2">
-                  <HelpCircle className="w-5 h-5 text-amber-600" />
-                  Frequently Asked Questions
-                </h2>
-                <div className="space-y-4">
-                  {product.faqs.map((item, idx) => (
-                    <div key={idx} className="border-b border-stone-100 last:border-0 pb-4 last:pb-0">
-                      <h3 className="font-bold text-stone-900 text-sm md:text-base">{item.q}</h3>
-                      <p className="text-sm text-stone-600 mt-1 leading-relaxed">{item.a}</p>
-                    </div>
-                  ))}
+          {/* Right Column: 4:5 AI Lifestyle Photo + Official Packshot Strip */}
+          <div className="lg:col-span-5 bg-[#FAF7F2]/60 p-6 md:p-8 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-stone-200/70">
+            <figure className="space-y-2.5">
+              <div
+                className={`relative rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-xs ${
+                  hasAiHero ? "aspect-[4/5]" : "aspect-square p-8 flex items-center justify-center"
+                }`}
+              >
+                <img
+                  src={heroSrc}
+                  alt={heroAlt}
+                  className={
+                    hasAiHero
+                      ? "w-full h-full object-cover"
+                      : "max-h-full max-w-full object-contain"
+                  }
+                />
+                {product.badge && (
+                  <span className="absolute top-3 left-3 bg-stone-900/90 text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
+                    {product.badge}
+                  </span>
+                )}
+              </div>
+              <figcaption className="text-xs text-stone-500 leading-snug px-1">
+                {hasAiHero
+                  ? `${shortTitle} — Real-home lifestyle preview`
+                  : shortTitle}
+              </figcaption>
+            </figure>
+
+            {/* Official Amazon Product Reference Thumbnail */}
+            {hasAiHero && (
+              <div className="bg-white border border-stone-200 rounded-2xl p-3.5 flex items-center gap-3.5">
+                <div className="w-16 h-16 rounded-xl bg-white border border-stone-100 p-1.5 shrink-0 flex items-center justify-center">
+                  <img
+                    src={product.image}
+                    alt={`${shortTitle} official Amazon product packaging`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                    Official Packaging Reference
+                  </p>
+                  <p className="text-xs text-stone-600 line-clamp-2 leading-snug">
+                    Look for this exact pack when verifying options on Amazon.
+                  </p>
                 </div>
               </div>
             )}
           </div>
+        </article>
 
-          <aside className="md:col-span-4 space-y-5">
-            <div className="bg-stone-900 text-stone-100 rounded-3xl p-7 space-y-5 sticky top-24">
-              <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
-                Final Verdict
-              </div>
-              <h3 className="text-lg font-bold leading-snug">
-                Worth It for {siteData.niche}?
-              </h3>
-              <p className="text-sm text-stone-300 leading-relaxed">
-                {product.bestFor || `A reliable, top-rated choice in ${product.category || siteData.niche}.`}
+        {/* Problem vs Solution Comparison Card */}
+        {product.problemVsSolution && (
+          <section className="bg-white border border-stone-200/90 rounded-3xl p-7 md:p-10 shadow-sm space-y-6">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl font-extrabold text-stone-900 tracking-tight">
+                Why Most Alternatives Fall Short (And Why This Works)
+              </h2>
+              <p className="text-sm text-stone-600">
+                A side-by-side look at common frustrations vs. what sets {shortTitle} apart.
               </p>
-              <a
-                href={product.affiliateUrl}
-                target="_blank"
-                rel="noopener noreferrer nofollow sponsored"
-                className="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-3.5 px-5 rounded-xl text-sm transition"
-              >
-                View on Amazon
-                <ExternalLink className="w-4 h-4" />
-              </a>
             </div>
-          </aside>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="bg-stone-50 border border-stone-200 rounded-2xl p-6 space-y-3.5">
+                <h3 className="font-bold text-stone-700 text-sm uppercase tracking-wider">
+                  {product.problemVsSolution.typicalLabel}
+                </h3>
+                <ul className="space-y-2.5">
+                  {product.problemVsSolution.typicalPainPoints.map((pt, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-sm text-stone-600 leading-relaxed"
+                    >
+                      <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 space-y-3.5">
+                <h3 className="font-bold text-amber-950 text-sm uppercase tracking-wider">
+                  {product.problemVsSolution.pickLabel}
+                </h3>
+                <ul className="space-y-2.5">
+                  {product.problemVsSolution.whyThisWorks.map((pt, i) => (
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-sm text-stone-900 font-medium leading-relaxed"
+                    >
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Interactive 3-Tab Use-Case Switcher */}
+        {product.useCaseTabs && product.useCaseTabs.length > 0 && (
+          <UseCaseSwitcher
+            tabs={product.useCaseTabs}
+            affiliateUrl={product.affiliateUrl}
+          />
+        )}
+
+        {/* Paraphrased Verified Buyer Highlights */}
+        {product.buyerHighlights && product.buyerHighlights.length > 0 && (
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 className="text-2xl font-extrabold text-stone-900 tracking-tight">
+                  What Verified Cat Owners Highlight
+                </h2>
+                <p className="text-sm text-stone-600 mt-1">
+                  Editorial summary of recurring feedback across{" "}
+                  {product.reviewCount
+                    ? `${product.reviewCount.toLocaleString("en-US")}+`
+                    : "verified"}{" "}
+                  Amazon buyer ratings.
+                </p>
+              </div>
+              {product.rating && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white border border-stone-200 px-3.5 py-1.5 rounded-full text-stone-800 self-start">
+                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                  {product.rating.toFixed(1)} Average Rating
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {product.buyerHighlights.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-white border border-stone-200/90 rounded-2xl p-6 shadow-xs flex flex-col justify-between space-y-4"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: item.stars }).map((_, s) => (
+                          <Star
+                            key={s}
+                            className="w-3.5 h-3.5 fill-amber-500 text-amber-500"
+                          />
+                        ))}
+                      </div>
+                      <Quote className="w-4 h-4 text-stone-300" />
+                    </div>
+                    <p className="text-sm text-stone-700 leading-relaxed">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                  <p className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider pt-2 border-t border-stone-100">
+                    {item.tag}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Expandable FAQ Accordion */}
+        {product.faqs && product.faqs.length > 0 && (
+          <FaqAccordion faqs={product.faqs} />
+        )}
+
+        {/* Bottom Dark CTA Banner */}
+        <section className="bg-stone-900 text-stone-50 rounded-3xl p-8 md:p-12 text-center space-y-5 shadow-md">
+          <p className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+            {product.badge || "AMAZON FAVORITE"}
+            {product.rating
+              ? ` · ${product.rating.toFixed(1)} ★ (${product.reviewCount?.toLocaleString("en-US") || "Verified"} RATINGS)`
+              : ""}
+          </p>
+          <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight max-w-2xl mx-auto">
+            Ready to Upgrade Your Cat&apos;s Daily Routine?
+          </h2>
+          <p className="text-sm md:text-base text-stone-300 max-w-xl mx-auto">
+            Check live availability, Prime delivery dates, and current multi-pack deals directly on Amazon.
+          </p>
+          <div className="pt-2">
+            <a
+              href={product.affiliateUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-4 px-8 rounded-2xl text-sm md:text-base shadow-lg transition"
+            >
+              Check Today&apos;s Price on Amazon
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+          <p className="text-[11px] text-stone-400">
+            <ShieldCheck className="w-3.5 h-3.5 inline mr-1 -mt-0.5 text-emerald-400" />
+            #ad · As an Amazon Associate I earn from qualifying purchases.
+          </p>
         </section>
 
-        <section className="space-y-5 pt-4">
+        {/* Related Picks */}
+        <section className="space-y-5 pt-2">
           <h2 className="text-lg font-extrabold text-stone-900">
             More Top-Rated {siteData.niche} Picks
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            {related.map((item) => (
-              <Link
-                key={item.asin}
-                href={`/products/${item.slug || item.asin}`}
-                className="bg-white border border-stone-200 rounded-2xl p-5 hover:shadow-md transition flex flex-col justify-between gap-4"
-              >
-                <div className="h-36 flex items-center justify-center">
-                  <img src={item.image} alt={item.title} className="max-h-full max-w-full object-contain" />
-                </div>
-                <div className="font-bold text-sm text-stone-900 line-clamp-2">
-                  {item.title}
-                </div>
-              </Link>
-            ))}
+            {related.map((item) => {
+              const relAi = Boolean(item.aiImages && item.aiImages.length > 0);
+              return (
+                <Link
+                  key={item.asin}
+                  href={`/products/${item.slug || item.asin}`}
+                  className="bg-white border border-stone-200 rounded-2xl p-4 hover:shadow-md transition flex items-center gap-4"
+                >
+                  <div className="w-16 h-20 rounded-xl overflow-hidden bg-stone-50 shrink-0 flex items-center justify-center">
+                    <img
+                      src={relAi ? item.aiImages![0] : item.image}
+                      alt={relAi && item.aiImageAlt ? item.aiImageAlt : item.title}
+                      className={
+                        relAi
+                          ? "w-full h-full object-cover"
+                          : "max-h-full max-w-full object-contain p-1.5"
+                      }
+                    />
+                  </div>
+                  <div className="min-w-0 space-y-1">
+                    {item.rating && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
+                        <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                        {item.rating.toFixed(1)}
+                      </span>
+                    )}
+                    <div className="font-bold text-sm text-stone-900 line-clamp-2 leading-snug">
+                      {item.title.split(/[|,(]/)[0].trim()}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       </main>
 
-      <footer className="bg-stone-100 border-t border-stone-200 py-10 px-5 text-center text-xs text-stone-500">
-        <p className="font-bold text-stone-800">{siteData.brandName}</p>
+      <footer className="bg-stone-100 border-t border-stone-200 py-8 px-5 text-center text-xs text-stone-500">
+        <p className="font-bold text-stone-800">{siteData.brandName} · #ad #affiliate</p>
         <p className="mt-1.5">
-          Disclosure: As an Amazon Associate, we earn from qualifying purchases made through links on this site (#ad).
+          As an Amazon Associate I earn from qualifying purchases.
         </p>
       </footer>
+
+      {/* Mobile-Only Sticky Bottom Bar */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-stone-200 px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <div className="min-w-0">
+          <p className="text-xs font-extrabold text-stone-900 truncate">
+            {shortTitle}
+          </p>
+          <p className="text-[11px] text-stone-600 font-semibold truncate">
+            {product.rating ? `⭐ ${product.rating.toFixed(1)}` : "Top Rated"}
+            {product.reviewCount ? ` (${product.reviewCount.toLocaleString("en-US")})` : ""}
+            {product.boughtPastMonth ? ` · ${product.boughtPastMonth.split(" ")[0]}` : ""}
+          </p>
+        </div>
+        <a
+          href={product.affiliateUrl}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="shrink-0 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs px-4 py-2.5 rounded-xl inline-flex items-center gap-1 shadow-xs"
+        >
+          Check on Amazon
+          <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
     </div>
   );
 }
