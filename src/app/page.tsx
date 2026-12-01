@@ -26,9 +26,13 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
           <Link
             href="/"
-            className="font-extrabold text-lg tracking-tight text-stone-900 flex items-center gap-2"
+            className="font-extrabold text-lg tracking-tight text-stone-900 flex items-center gap-2.5"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+            <img
+              src="/images/brand-icon.png"
+              alt={`${siteData.brandName} logo`}
+              className="w-7 h-7 rounded-lg object-cover border border-stone-200"
+            />
             {siteData.brandName}
           </Link>
           <span className="text-xs font-medium text-stone-500 hidden sm:inline-flex items-center gap-1.5">

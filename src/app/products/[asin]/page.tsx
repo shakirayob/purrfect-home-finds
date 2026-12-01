@@ -164,9 +164,14 @@ export default async function ProductSeoPage({
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-sm font-extrabold text-stone-900 hover:text-amber-700 transition truncate"
+              className="inline-flex items-center gap-2 text-sm font-extrabold text-stone-900 hover:text-amber-700 transition truncate"
             >
               <ArrowLeft className="w-4 h-4 shrink-0 text-amber-600" />
+              <img
+                src="/images/brand-icon.png"
+                alt={`${siteData.brandName} logo`}
+                className="w-6 h-6 rounded-md object-cover border border-stone-200 shrink-0"
+              />
               <span className="truncate">{siteData.brandName}</span>
             </Link>
             <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-stone-100 text-stone-600">
