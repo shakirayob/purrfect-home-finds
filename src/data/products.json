@@ -1,0 +1,368 @@
+{
+  "brandName": "PurrFect Home Finds",
+  "tagline": "Curated Top-Selling Cat Care Essentials, Odor-Free Litter Picks & Vet-Loved Treats",
+  "niche": "Cat Care & Pet Essentials",
+  "partnerTag": "catkudos-20",
+  "products": [
+    {
+      "asin": "B0CSKG7PYC",
+      "title": "AIPERRO Stainless Steel Litter Box | XL Enclosed Cat Litter Boxes with Lid",
+      "brand": "AIPERRO",
+      "price": "MYR218.58",
+      "category": "Litter & Hygiene",
+      "badge": "Editor's Pick",
+      "image": "https://m.media-amazon.com/images/I/71Izy+sghSL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71Izy+sghSL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/41jr116TuNL._AC_SL1500_.jpg",
+        "https://m.media-amazon.com/images/I/41YVfHT4weL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Enclosed stainless steel design prevents litter scatter and odors.",
+        "30° angled litter filter plate reduces tracking.",
+        "Extra large 23 x 15 x 11 inches with honeycomb mat and metal scoop."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0CSKG7PYC?tag=catkudos-20"
+    },
+    {
+      "asin": "B0FPFZ7XFJ",
+      "title": "Veken Innovation Award Winner Stainless Steel Cat Water Fountain, 108oz",
+      "brand": "Veken",
+      "price": "MYR115.46",
+      "category": "Hydration & Feeding",
+      "badge": "Award Winner",
+      "image": "https://m.media-amazon.com/images/I/71QGrRi1o1L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71QGrRi1o1L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Premium 304 stainless steel, BPA-free, 108 oz capacity.",
+        "Ultra-quiet 25 dB suspended pump with multi-stage filtration."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0FPFZ7XFJ?tag=catkudos-20"
+    },
+    {
+      "asin": "B00CKFL93K",
+      "title": "Rocco & Roxie Enzyme Stain & Odor Eliminator, 32 Fl Oz",
+      "brand": "Rocco & Roxie Supply Co.",
+      "price": "MYR 54.79",
+      "category": "Litter & Hygiene",
+      "badge": "Top Odor Control",
+      "image": "https://m.media-amazon.com/images/I/61fYXNeitDL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/61fYXNeitDL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Bio-enzymatic urine & odor destroyer, CRI Certified Safe.",
+        "Works on carpets, floors, furniture, and litter boxes."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B00CKFL93K?tag=catkudos-20"
+    },
+    {
+      "asin": "B01LNB6SA0",
+      "title": "Temptations Classic Crunchy and Soft Cat Treats, Tasty Chicken, 30 oz",
+      "brand": "Temptations",
+      "price": "$15.48",
+      "category": "Treats & Snacks",
+      "badge": "#1 Best Seller",
+      "image": "https://m.media-amazon.com/images/I/81R71nXnWdL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81R71nXnWdL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Crunchy outside, soft inside — under 2 calories per treat.",
+        "100% nutritionally complete & stay-fresh 30 oz tub."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B01LNB6SA0?tag=catkudos-20"
+    },
+    {
+      "asin": "B07D323MFZ",
+      "title": "INABA Churu Cat Treats, Lickable Creamy Purée, 50 Tubes",
+      "brand": "INABA",
+      "price": "$34.99",
+      "category": "Treats & Snacks",
+      "badge": "Cat Favorite",
+      "image": "https://m.media-amazon.com/images/I/71B8D1hWW4L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71B8D1hWW4L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "91% moisture & 6 calories per tube with Taurine.",
+        "Grain-free farm-raised chicken & wild-caught tuna."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B07D323MFZ?tag=catkudos-20"
+    },
+    {
+      "asin": "B00JN9IWNG",
+      "title": "Purina Fancy Feast Gravy Lovers Wet Cat Food, 30-Pack",
+      "brand": "Fancy Feast",
+      "price": "$26.40",
+      "category": "Wet & Dry Food",
+      "badge": "Best Seller",
+      "image": "https://m.media-amazon.com/images/I/81LCRVRnNcL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81LCRVRnNcL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Real poultry & beef in savory gravy, no artificial colors."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B00JN9IWNG?tag=catkudos-20"
+    },
+    {
+      "asin": "B000VDR8LA",
+      "title": "Fresh Step Odor Shield Multi Cat Clumping Cat Litter, 14 lb.",
+      "brand": "Fresh Step",
+      "price": "MYR46.04",
+      "category": "Litter & Hygiene",
+      "badge": "Low Dust",
+      "image": "https://m.media-amazon.com/images/I/81QuVOLdnJL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81QuVOLdnJL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "15-day Ammonia Block odor control & tight ClumpLock."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B000VDR8LA?tag=catkudos-20"
+    },
+    {
+      "asin": "B089LLHMQL",
+      "title": "ARM & HAMMER Slide Platinum Easy Clean-Up Clumping Cat Litter, 18 lbs",
+      "brand": "ARM & HAMMER",
+      "price": "MYR59.36",
+      "category": "Litter & Hygiene",
+      "badge": "Easy Clean",
+      "image": "https://m.media-amazon.com/images/I/81QlFjLZ+9L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81QlFjLZ+9L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Non-stick clumps slide right out; 99.9% dust-free."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B089LLHMQL?tag=catkudos-20"
+    },
+    {
+      "asin": "B0009X29WK",
+      "title": "Dr. Elsey's Ultra UnScented Clumping Clay Cat Litter 40 lb. Bag",
+      "brand": "Dr. Elsey's",
+      "price": "MYR63.24",
+      "category": "Litter & Hygiene",
+      "badge": "Unscented",
+      "image": "https://m.media-amazon.com/images/I/61eb-cX2wrL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/61eb-cX2wrL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "99.9% dust-free hypoallergenic bentonite clay."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0009X29WK?tag=catkudos-20"
+    },
+    {
+      "asin": "B072DTFZHL",
+      "title": "Sheba Perfect Portions Cuts Wet Cat Food, 24 ct",
+      "brand": "Sheba",
+      "price": "$26.98",
+      "category": "Wet & Dry Food",
+      "badge": "Grain-Free",
+      "image": "https://m.media-amazon.com/images/I/81wMxPo0TlL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81wMxPo0TlL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Snap, peel & serve twin packs with zero messy leftovers."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B072DTFZHL?tag=catkudos-20"
+    },
+    {
+      "asin": "B09NF8QLSY",
+      "title": "Temptations Creamy Puree Cat Treats, 24 count",
+      "brand": "Temptations",
+      "price": "$19.98",
+      "category": "Treats & Snacks",
+      "badge": "Creamy Puree",
+      "image": "https://m.media-amazon.com/images/I/81peKsURlaL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81peKsURlaL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Squeezable puree under 15 calories per pouch, no added sugar."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B09NF8QLSY?tag=catkudos-20"
+    },
+    {
+      "asin": "B07CX9STN3",
+      "title": "Purina Friskies Wet Cat Food Variety Pack, Shreds, 40 Pack",
+      "brand": "Friskies",
+      "price": "$31.98",
+      "category": "Wet & Dry Food",
+      "badge": "Value 40-Pack",
+      "image": "https://m.media-amazon.com/images/I/81z+RJmjWWL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81z+RJmjWWL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "40-can variety pack with real beef, poultry, and seafood shreds."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B07CX9STN3?tag=catkudos-20"
+    },
+    {
+      "asin": "B000R4H2MI",
+      "title": "Purina ONE Tender Selects Dry Cat Food, Salmon, 7 lb Bag",
+      "brand": "Purina ONE",
+      "price": "$15.48",
+      "category": "Wet & Dry Food",
+      "badge": "Real Salmon",
+      "image": "https://m.media-amazon.com/images/I/71JWH8vsaSL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71JWH8vsaSL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Real salmon #1 ingredient with prebiotic fiber & omega-6."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B000R4H2MI?tag=catkudos-20"
+    },
+    {
+      "asin": "B007JXVR76",
+      "title": "Meow Mix Original Choice Dry Cat Food, 6.3 Pound Bag",
+      "brand": "Meow Mix",
+      "price": "$7.98",
+      "category": "Wet & Dry Food",
+      "badge": "Daily Staple",
+      "image": "https://m.media-amazon.com/images/I/81fR3aorQGL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81fR3aorQGL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "100% complete balanced nutrition with chicken, turkey & salmon."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B007JXVR76?tag=catkudos-20"
+    },
+    {
+      "asin": "B07TJF6F1Q",
+      "title": "Delectables Squeeze Up Lickable Cat Treat Tube Variety Pack, 24 CT",
+      "brand": "Delectables",
+      "price": "$19.98",
+      "category": "Treats & Snacks",
+      "badge": "Lickable Treat",
+      "image": "https://m.media-amazon.com/images/I/81H1b3fzv+L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81H1b3fzv+L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Real chicken, tuna & shrimp with up to 90% moisture."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B07TJF6F1Q?tag=catkudos-20"
+    },
+    {
+      "asin": "B001STX13U",
+      "title": "Purina Fancy Feast Grilled Seafood Wet Cat Food, 24-Pack",
+      "brand": "Fancy Feast",
+      "price": "$21.98",
+      "category": "Wet & Dry Food",
+      "badge": "Seafood Pack",
+      "image": "https://m.media-amazon.com/images/I/81md7kMPfEL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81md7kMPfEL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Real seafood in light savory gravy without artificial colors."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B001STX13U?tag=catkudos-20"
+    },
+    {
+      "asin": "B0DD62FRKY",
+      "title": "Sheba Perfect Portions Pate Wet Cat Food, 48 ct",
+      "brand": "Sheba",
+      "price": "$38.98",
+      "category": "Wet & Dry Food",
+      "badge": "48-Pack",
+      "image": "https://m.media-amazon.com/images/I/81yH2+gw0yL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81yH2+gw0yL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "No corn, no soy, no artificial flavors — 48 twin-pack servings."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0DD62FRKY?tag=catkudos-20"
+    },
+    {
+      "asin": "B09NF5NBB3",
+      "title": "Temptations MixUps Crunchy and Soft Cat Treats, Catnip Fever, 30 oz",
+      "brand": "Temptations",
+      "price": "$15.48",
+      "category": "Treats & Snacks",
+      "badge": "Catnip Fever",
+      "image": "https://m.media-amazon.com/images/I/81MuOIDCc9L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81MuOIDCc9L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Chicken, catnip & cheese flavors, under 2 calories per treat."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B09NF5NBB3?tag=catkudos-20"
+    },
+    {
+      "asin": "B0828WNJXC",
+      "title": "Greenies Feline Natural Dental Cat Treats, Roasted Chicken, 9.75 oz",
+      "brand": "Greenies",
+      "price": "$14.98",
+      "category": "Dental & Health",
+      "badge": "Vet Recommended",
+      "image": "https://m.media-amazon.com/images/I/813I0J6fTrL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/813I0J6fTrL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "#1 veterinarian-recommended dental cat treat to clean teeth & freshen breath."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0828WNJXC?tag=catkudos-20"
+    },
+    {
+      "asin": "B07ZK3V87N",
+      "title": "Fresh Step Advanced Simply Unscented Multi Cat Litter, 18.5 lb",
+      "brand": "Fresh Step",
+      "price": "$18.99",
+      "category": "Litter & Hygiene",
+      "badge": "Fragrance-Free",
+      "image": "https://m.media-amazon.com/images/I/81OP4aIKZqL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/81OP4aIKZqL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "15-day odor control with activated charcoal; no added fragrances or dyes."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B07ZK3V87N?tag=catkudos-20"
+    },
+    {
+      "asin": "B09P32SSRL",
+      "title": "ARM & Hammer Clump & Seal Platinum Cat Litter, 18 lbs",
+      "brand": "ARM & HAMMER",
+      "price": "MYR74.21",
+      "category": "Litter & Hygiene",
+      "badge": "14-Day Odor Control",
+      "image": "https://m.media-amazon.com/images/I/8145dPimX4L._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/8145dPimX4L._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Seals, locks in, and destroys odors 24/7; 99.9% dust-free."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B09P32SSRL?tag=catkudos-20"
+    },
+    {
+      "asin": "B0B3556F7K",
+      "title": "Boxie Probiotic Clumping Cat Litter 40+ Day Odor Control 40 lb",
+      "brand": "BoxiePro",
+      "price": "MYR173.21",
+      "category": "Litter & Hygiene",
+      "badge": "Probiotic",
+      "image": "https://m.media-amazon.com/images/I/71XMpAJOneL._AC_SL1500_.jpg",
+      "images": [
+        "https://m.media-amazon.com/images/I/71XMpAJOneL._AC_SL1500_.jpg"
+      ],
+      "features": [
+        "Probiotic deep clean for 40+ days of odor control; 99.9% dust-free."
+      ],
+      "affiliateUrl": "https://www.amazon.com/dp/B0B3556F7K?tag=catkudos-20"
+    }
+  ]
+}
