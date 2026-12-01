@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import siteData from "@/data/products.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://catkudos.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://purrfect-home-finds.vercel.app";
   const now = new Date();
 
   const productUrls: MetadataRoute.Sitemap = siteData.products.map((p) => ({
