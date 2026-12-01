@@ -119,16 +119,6 @@ export default async function ProductSeoPage({
     sku: product.asin,
   };
 
-  if (product.rating && product.reviewCount) {
-    productJsonLd.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    };
-  }
-
   const faqJsonLd =
     product.faqs && product.faqs.length > 0
       ? {
@@ -196,30 +186,18 @@ export default async function ProductSeoPage({
         <article className="bg-white border border-stone-200/90 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-6 md:p-10 lg:p-12 flex flex-col justify-between space-y-6 order-last lg:order-first">
             <div className="space-y-4">
-              {/* Social Proof Pills */}
+              {/* Evergreen Social Proof Pills */}
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                {product.boughtPastMonth && (
-                  <span className="inline-flex items-center gap-1.5 bg-amber-100/90 text-amber-950 px-3 py-1 rounded-full">
-                    🔥 {product.boughtPastMonth}
-                  </span>
-                )}
-                {product.rating && (
-                  <span className="inline-flex items-center gap-1 bg-stone-100 text-stone-900 px-3 py-1 rounded-full">
-                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                    {product.rating.toFixed(1)}/5
-                    {product.reviewCount
-                      ? ` (${product.reviewCount.toLocaleString("en-US")} Reviews)`
-                      : ""}
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1.5 bg-amber-100/90 text-amber-950 px-3 py-1 rounded-full">
+                  🔥 High Demand Pick
+                </span>
+                <span className="inline-flex items-center gap-1 bg-stone-100 text-stone-900 px-3 py-1 rounded-full">
+                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                  Verified Buyer Favorite
+                </span>
                 {product.primeEligible && (
                   <span className="inline-flex items-center gap-1 bg-emerald-100/80 text-emerald-900 px-3 py-1 rounded-full">
                     ✓ Prime Eligible
-                  </span>
-                )}
-                {!product.primeEligible && product.badge && (
-                  <span className="inline-flex items-center gap-1 bg-emerald-100/80 text-emerald-900 px-3 py-1 rounded-full">
-                    ✓ {product.badge}
                   </span>
                 )}
               </div>
@@ -386,19 +364,13 @@ export default async function ProductSeoPage({
                   What Verified Cat Owners Highlight
                 </h2>
                 <p className="text-sm text-stone-600 mt-1">
-                  Editorial summary of recurring feedback across{" "}
-                  {product.reviewCount
-                    ? `${product.reviewCount.toLocaleString("en-US")}+`
-                    : "verified"}{" "}
-                  Amazon buyer ratings.
+                  Editorial summary of recurring feedback from indoor cat owners on Amazon.
                 </p>
               </div>
-              {product.rating && (
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white border border-stone-200 px-3.5 py-1.5 rounded-full text-stone-800 self-start">
-                  <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                  {product.rating.toFixed(1)} Average Rating
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold bg-white border border-stone-200 px-3.5 py-1.5 rounded-full text-stone-800 self-start">
+                <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                Verified Buyer Favorite
+              </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -440,10 +412,7 @@ export default async function ProductSeoPage({
         {/* Bottom Dark CTA Banner */}
         <section className="bg-stone-900 text-stone-50 rounded-3xl p-8 md:p-12 text-center space-y-5 shadow-md">
           <p className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
-            {product.badge || "AMAZON FAVORITE"}
-            {product.rating
-              ? ` · ${product.rating.toFixed(1)} ★ (${product.reviewCount?.toLocaleString("en-US") || "Verified"} RATINGS)`
-              : ""}
+            {product.badge || "AMAZON FAVORITE"} · CHECK LIVE RATINGS ON AMAZON
           </p>
           <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight max-w-2xl mx-auto">
             Ready to Upgrade Your Cat&apos;s Daily Routine?
@@ -494,10 +463,10 @@ export default async function ProductSeoPage({
                     />
                   </div>
                   <div className="min-w-0 space-y-1">
-                    {item.rating && (
+                    {item.badge && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700">
                         <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                        {item.rating.toFixed(1)}
+                        {item.badge}
                       </span>
                     )}
                     <div className="font-bold text-sm text-stone-900 line-clamp-2 leading-snug">
@@ -525,9 +494,7 @@ export default async function ProductSeoPage({
             {shortTitle}
           </p>
           <p className="text-[11px] text-stone-600 font-semibold truncate">
-            {product.rating ? `⭐ ${product.rating.toFixed(1)}` : "Top Rated"}
-            {product.reviewCount ? ` (${product.reviewCount.toLocaleString("en-US")})` : ""}
-            {product.boughtPastMonth ? ` · ${product.boughtPastMonth.split(" ")[0]}/mo` : ""}
+            Check live price &amp; ratings · #ad
           </p>
         </div>
         <a

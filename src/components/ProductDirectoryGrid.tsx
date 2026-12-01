@@ -134,21 +134,6 @@ export default function ProductDirectoryGrid({
                     {product.badge}
                   </span>
                 )}
-                {product.rating && (
-                  <span className="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 bg-white/95 backdrop-blur-sm border border-stone-200 text-stone-900 text-[10px] sm:text-[11px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full inline-flex items-center gap-1 shadow-xs">
-                    <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-amber-500 text-amber-500" />
-                    {product.rating.toFixed(1)}
-                    <span className="hidden sm:inline">
-                      {product.reviewCount
-                        ? ` (${
-                            product.reviewCount >= 1000
-                              ? `${(product.reviewCount / 1000).toFixed(1)}k`
-                              : product.reviewCount
-                          })`
-                        : ""}
-                    </span>
-                  </span>
-                )}
                 <img
                   src={heroImg}
                   alt={altText}
@@ -182,9 +167,7 @@ export default function ProductDirectoryGrid({
 
                 <div className="flex items-center justify-between pt-2 sm:pt-3 border-t border-stone-100">
                   <span className="text-[10px] sm:text-xs font-semibold text-stone-500">
-                    {product.boughtPastMonth
-                      ? product.boughtPastMonth.split(" ")[0] + "/mo"
-                      : "Full Review"}
+                    Full Review
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-amber-700">
                     View <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />

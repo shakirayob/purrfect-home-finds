@@ -15,10 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const products = siteData.products;
   const featured = products[0];
-  const topRated = [...products]
-    .filter((p) => p.rating && p.reviewCount)
-    .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviewCount || 0) - (a.reviewCount || 0))
-    .slice(0, 3);
+  const topRated = products.filter((p) => Boolean(p.badge)).slice(0, 3);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900">
@@ -92,10 +89,10 @@ export default function HomePage() {
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-extrabold text-stone-900 tracking-tight flex items-center gap-2">
                 <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
-                Top Rated by Cat Owners
+                Editor&apos;s Top Cat Care Picks
               </h2>
               <span className="text-xs font-medium text-stone-500">
-                Verified Amazon Buyer Ratings · #ad
+                Curated Cat Owner Favorites · #ad
               </span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -115,7 +112,7 @@ export default function HomePage() {
                   <div className="min-w-0 space-y-1">
                     <div className="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                       <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                      {item.rating?.toFixed(1)} ({item.reviewCount?.toLocaleString("en-US")})
+                      {item.badge || "Editor's Pick"}
                     </div>
                     <h3 className="text-sm font-bold text-stone-900 line-clamp-2 leading-snug">
                       {item.title.split(/[|,(]/)[0].trim()}
