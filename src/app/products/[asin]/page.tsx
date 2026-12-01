@@ -96,6 +96,9 @@ export default async function ProductSeoPage({
                     {product.badge}
                   </span>
                 )}
+                <span className="inline-flex items-center gap-1 bg-rose-100 text-rose-800 px-3 py-0.5 rounded-full">
+                  High Demand
+                </span>
               </div>
               <h1 className="text-2xl md:text-3xl font-extrabold text-stone-900 leading-tight">
                 {product.title}
@@ -103,9 +106,11 @@ export default async function ProductSeoPage({
               <p className="text-sm text-stone-600 leading-relaxed">
                 {product.features[0] || siteData.tagline}
               </p>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg">
-                <ShieldCheck className="w-4 h-4" />
-                Live price, colors, sizes &amp; verified buyer reviews on Amazon
+              <div className="bg-amber-50 border border-amber-200/80 text-amber-950 text-xs font-medium px-3.5 py-2.5 rounded-xl flex items-start gap-2">
+                <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                <span>
+                  Heads up: Popular sizes &amp; multi-packs sell out or change price frequently on Amazon — check today&apos;s live availability.
+                </span>
               </div>
             </div>
 
@@ -116,7 +121,7 @@ export default async function ProductSeoPage({
                 rel="noopener noreferrer nofollow sponsored"
                 className="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold py-4 px-6 rounded-2xl text-sm shadow-md transition"
               >
-                Check Current Price &amp; Variations on Amazon
+                Check Today&apos;s Price &amp; Stock on Amazon
                 <ExternalLink className="w-4 h-4" />
               </a>
               <p className="text-[11px] text-stone-400 text-center">
