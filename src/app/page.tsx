@@ -101,7 +101,7 @@ export default function HomePage() {
                   href={`/products/${item.slug || item.asin}`}
                   className="bg-white border border-stone-200/90 rounded-2xl p-4 flex items-center gap-4 hover:border-amber-400 hover:shadow-md transition"
                 >
-                  <div className="w-16 h-20 rounded-xl overflow-hidden bg-stone-100 shrink-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-stone-100 shrink-0 flex items-center justify-center">
                     <img
                       src={item.aiImages?.[0] || item.image}
                       alt={item.aiImages?.[0] && item.aiImageAlt ? item.aiImageAlt : item.title}

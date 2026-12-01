@@ -20,6 +20,7 @@ import {
 
 type ProductRecord = (typeof siteData.products)[number] & {
   aiImageAlt?: string;
+  heroBullets?: string[];
   rating?: number;
   reviewCount?: number;
   boughtPastMonth?: string;
@@ -188,8 +189,8 @@ export default async function ProductSeoPage({
       <main className="flex-1 max-w-6xl w-full mx-auto px-5 py-8 md:py-12 space-y-12">
         {/* Benefit-Led Hero */}
         <article className="bg-white border border-stone-200/90 rounded-3xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 p-7 md:p-10 lg:p-12 flex flex-col justify-between space-y-7">
-            <div className="space-y-5">
+          <div className="lg:col-span-7 p-6 md:p-10 lg:p-12 flex flex-col justify-between space-y-6 order-last lg:order-first">
+            <div className="space-y-4">
               {/* Social Proof Pills */}
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
                 {product.boughtPastMonth && (
@@ -230,9 +231,9 @@ export default async function ProductSeoPage({
                 </p>
               </div>
 
-              {/* 3 Checkmark Feature Bullets */}
+              {/* 3 Concise Checkmark Feature Bullets */}
               <ul className="space-y-2.5 pt-1">
-                {product.features.slice(0, 3).map((feat, i) => (
+                {(product.heroBullets || product.features.slice(0, 3)).map((feat, i) => (
                   <li
                     key={i}
                     className="flex items-start gap-2.5 text-sm text-stone-700 leading-relaxed"
@@ -260,12 +261,12 @@ export default async function ProductSeoPage({
             </div>
           </div>
 
-          {/* Right Column: 4:5 AI Lifestyle Photo + Official Packshot Strip */}
-          <div className="lg:col-span-5 bg-[#FAF7F2]/60 p-6 md:p-8 flex flex-col justify-between gap-4 border-t lg:border-t-0 lg:border-l border-stone-200/70">
-            <figure className="space-y-2.5">
+          {/* Right Column (First on Mobile): 1:1 AI Lifestyle Photo + Official Packshot Strip */}
+          <div className="lg:col-span-5 bg-[#FAF7F2]/60 p-5 md:p-8 flex flex-col justify-between gap-4 border-b lg:border-b-0 lg:border-l border-stone-200/70 order-first lg:order-last">
+            <figure className="space-y-2">
               <div
-                className={`relative rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-xs ${
-                  hasAiHero ? "aspect-[4/5]" : "aspect-square p-8 flex items-center justify-center"
+                className={`relative rounded-2xl overflow-hidden border border-stone-200 bg-white shadow-xs aspect-square ${
+                  hasAiHero ? "" : "p-8 flex items-center justify-center"
                 }`}
               >
                 <img
@@ -476,7 +477,7 @@ export default async function ProductSeoPage({
                   href={`/products/${item.slug || item.asin}`}
                   className="bg-white border border-stone-200 rounded-2xl p-4 hover:shadow-md transition flex items-center gap-4"
                 >
-                  <div className="w-16 h-20 rounded-xl overflow-hidden bg-stone-50 shrink-0 flex items-center justify-center">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden bg-stone-50 shrink-0 flex items-center justify-center">
                     <img
                       src={relAi ? item.aiImages![0] : item.image}
                       alt={relAi && item.aiImageAlt ? item.aiImageAlt : item.title}
@@ -521,7 +522,7 @@ export default async function ProductSeoPage({
           <p className="text-[11px] text-stone-600 font-semibold truncate">
             {product.rating ? `⭐ ${product.rating.toFixed(1)}` : "Top Rated"}
             {product.reviewCount ? ` (${product.reviewCount.toLocaleString("en-US")})` : ""}
-            {product.boughtPastMonth ? ` · ${product.boughtPastMonth.split(" ")[0]}` : ""}
+            {product.boughtPastMonth ? ` · ${product.boughtPastMonth.split(" ")[0]}/mo` : ""}
           </p>
         </div>
         <a

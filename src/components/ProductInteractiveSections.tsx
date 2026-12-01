@@ -37,7 +37,7 @@ export function UseCaseSwitcher({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product usage scenarios">
+      <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:gap-2" role="tablist" aria-label="Product usage scenarios">
         {tabs.map((tab, idx) => {
           const isActive = idx === active;
           return (
@@ -47,7 +47,7 @@ export function UseCaseSwitcher({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(idx)}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
+              className={`px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-sm font-bold transition cursor-pointer text-center leading-tight ${
                 isActive
                   ? "bg-stone-900 text-amber-300 shadow-sm"
                   : "bg-stone-100 text-stone-700 hover:bg-stone-200"

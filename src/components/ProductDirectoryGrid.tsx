@@ -90,7 +90,7 @@ export default function ProductDirectoryGrid({
               href={href}
               className="group bg-white border border-stone-200/90 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 flex flex-col"
             >
-              <div className={`relative h-72 bg-white flex items-center justify-center border-b border-stone-100 overflow-hidden ${isLifestyle ? "" : "p-7"}`}>
+              <div className={`relative aspect-square w-full bg-white flex items-center justify-center border-b border-stone-100 overflow-hidden ${isLifestyle ? "" : "p-7"}`}>
                 {product.badge && (
                   <span className="absolute top-4 left-4 z-10 bg-stone-900/90 backdrop-blur-sm text-amber-300 text-[11px] font-bold px-3 py-1 rounded-full">
                     {product.badge}
