@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: `${siteData.brandName} — Top ${siteData.niche} Reviews & Buying Guide`,
   description: siteData.tagline,
   alternates: {
-    canonical: "https://purrfect-home-finds.vercel.app/",
+    canonical: "https://cats.kinfinds.com/",
   },
 };
 

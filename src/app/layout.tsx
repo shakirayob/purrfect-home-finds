@@ -3,7 +3,7 @@ import siteData from "@/data/products.json";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://purrfect-home-finds.vercel.app"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://cats.kinfinds.com"),
   title: `${siteData.brandName} — Top Curated Picks`,
   description: siteData.tagline,
   verification: {

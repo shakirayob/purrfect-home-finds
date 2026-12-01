@@ -69,14 +69,14 @@ export async function generateMetadata({
   const desc = product.reviewSummary || product.features[0] || siteData.tagline;
   const canonicalSlug = product.slug || product.asin;
   const ogImg = product.aiImages?.[0]
-    ? `https://purrfect-home-finds.vercel.app${product.aiImages[0]}`
+    ? `https://cats.kinfinds.com${product.aiImages[0]}`
     : product.image;
 
   return {
     title: `${product.title} — Honest Review & Buyer Highlights | ${siteData.brandName}`,
     description: desc.slice(0, 155),
     alternates: {
-      canonical: `https://purrfect-home-finds.vercel.app/products/${canonicalSlug}`,
+      canonical: `https://cats.kinfinds.com/products/${canonicalSlug}`,
     },
     openGraph: {
       title: product.title,
@@ -112,7 +112,7 @@ export default async function ProductSeoPage({
     "@type": "Product",
     name: product.title,
     image: hasAiHero
-      ? `https://purrfect-home-finds.vercel.app${product.aiImages![0]}`
+      ? `https://cats.kinfinds.com${product.aiImages![0]}`
       : product.image,
     brand: product.brand ? { "@type": "Brand", name: product.brand } : undefined,
     description: product.reviewSummary || product.features.join(" "),
