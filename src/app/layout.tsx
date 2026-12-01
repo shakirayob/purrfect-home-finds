@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://purrfect-home-finds.vercel.app"),
   title: `${siteData.brandName} — Top Curated Picks`,
   description: siteData.tagline,
+  verification: {
+    other: {
+      "p:domain_verify": "01a4f27386572b258f3b65b0efa1b229",
+    },
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
