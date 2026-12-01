@@ -162,9 +162,13 @@ function DirectoryContent() {
                   <span className="text-sm font-bold text-stone-700">
                     Check Current Price
                   </span>
-                  <span className="text-xs font-semibold text-amber-700 group-hover:underline">
-                    View Details →
-                  </span>
+                  <a
+                    href={`/products/${product.asin}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-xs font-semibold text-amber-700 hover:underline"
+                  >
+                    Full Review →
+                  </a>
                 </div>
               </div>
             </article>
