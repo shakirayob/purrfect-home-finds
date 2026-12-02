@@ -16,7 +16,54 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const products = siteData.products;
   const featured = products[0];
-  const topRated = products.filter((p) => Boolean(p.badge)).slice(0, 3);
+
+  // Pick 3 distinct-category favorites for Editor's Top Picks (excluding Hero #1)
+  const usedTopCategories = new Set<string>(featured ? [featured.category] : []);
+  const topRated: typeof products = [];
+  for (const item of products) {
+    if (topRated.length >= 3) break;
+    if (featured && item.asin === featured.asin) continue;
+    if (usedTopCategories.has(item.category)) continue;
+    usedTopCategories.add(item.category);
+    topRated.push(item);
+  }
+
+  // Round-robin interleave catalog across categories, starting with categories
+  // not already shown in Hero or Editor's Top Picks so Row 1 has zero repetition.
+  const shownAsins = new Set<string>([
+    ...(featured ? [featured.asin] : []),
+    ...topRated.map((p) => p.asin),
+  ]);
+  const byCategory = new Map<string, typeof products>();
+  for (const p of products) {
+    const list = byCategory.get(p.category) ?? [];
+    list.push(p);
+    byCategory.set(p.category, list);
+  }
+  const catOrder = [...byCategory.keys()].sort((a, b) => {
+    const aShown = usedTopCategories.has(a) ? 1 : 0;
+    const bShown = usedTopCategories.has(b) ? 1 : 0;
+    return aShown - bShown;
+  });
+  const diversifiedProducts: typeof products = [];
+  const deferredShown: typeof products = [];
+  let added = true;
+  while (added) {
+    added = false;
+    for (const cat of catOrder) {
+      const q = byCategory.get(cat);
+      if (q && q.length > 0) {
+        const next = q.shift()!;
+        if (shownAsins.has(next.asin) && diversifiedProducts.length < 6) {
+          deferredShown.push(next);
+        } else {
+          diversifiedProducts.push(next);
+        }
+        added = true;
+      }
+    }
+  }
+  const orderedCatalog = [...diversifiedProducts, ...deferredShown];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#faf8f5] text-stone-900">
@@ -134,7 +181,7 @@ export default function HomePage() {
           </section>
         )}
 
-        <ProductDirectoryGrid products={products} />
+        <ProductDirectoryGrid products={orderedCatalog} />
 
         {/* Featured Value-First Cat Care Guides */}
         <section aria-label="Featured Cat Care Guides" className="space-y-5">
