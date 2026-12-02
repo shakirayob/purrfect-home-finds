@@ -79,8 +79,12 @@ export async function generateMetadata({
       canonical: `https://cats.kinfinds.com/products/${canonicalSlug}`,
     },
     openGraph: {
+      type: "article",
+      siteName: siteData.brandName,
+      url: `https://cats.kinfinds.com/products/${canonicalSlug}`,
       title: product.title,
       description: desc.slice(0, 155),
+      authors: [siteData.brandName],
       images: ogImg
         ? [{ url: ogImg, alt: product.aiImageAlt || product.title }]
         : [],
