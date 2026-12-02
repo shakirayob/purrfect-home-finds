@@ -4878,16 +4878,16 @@
   "pinterestHandle": "@purrfecthomefinds",
   "pinterestUrl": "https://www.pinterest.com/purrfecthomefinds/",
   "ebook": {
-    "title": "The Odor-Free, Happy Indoor Cat Playbook",
-    "subtitle": "5 simple, vet-informed fixes for litter odors, picky hydration, furniture scratching, and stress-free grooming.",
-    "priceLabel": "$7",
-    "gumroadUrl": "",
+    "title": "A Happier Cat, a Fresher Home",
+    "subtitle": "Set up cat-friendly spaces, reduce litter-box odor, and build a calm two-minute grooming routine. Instant PDF + EPUB (~34 pages).",
+    "priceLabel": "$4.99",
+    "gumroadUrl": "https://shop.kinfinds.com/l/a-happier-cat-a-fresher-home",
     "chapters": [
-      "Why Your Litter Box Still Smells (60-Second Fix)",
-      "The Hydration Trick Picky Cats Actually Love",
-      "Stop Furniture Scratching Without Stress",
-      "5-Minute Stress-Free Nail Trim & Grooming",
-      "Busy Cat Parent Weekly Reset Checklist"
+      "Set Up a Cat-Friendly Home",
+      "Make Litter Boxes Smell Less",
+      "Build a Two-Minute Grooming Routine",
+      "Feed for Health and Hydration",
+      "Keep Indoor Cats Active and Calm"
     ]
   }
 }
