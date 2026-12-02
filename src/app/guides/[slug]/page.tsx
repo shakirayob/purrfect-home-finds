@@ -33,9 +33,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://cats.kinfinds.com/guides/${guide.slug}`,
     },
     openGraph: {
+      type: "article",
+      siteName: siteData.brandName,
+      url: `https://cats.kinfinds.com/guides/${guide.slug}`,
       title: guide.title,
       description: guide.excerpt,
-      images: [guide.heroImage],
+      publishedTime: "2026-12-01T00:00:00Z",
+      authors: [guide.author],
+      images: [`https://cats.kinfinds.com${guide.heroImage}`],
     },
   };
 }
@@ -138,7 +143,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           />
         </div>
 
-        {/* TL;DR Box */}
         <section className="bg-amber-50/90 border border-amber-200 rounded-2xl p-5 md:p-6 space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-800">
             <Sparkles className="w-3.5 h-3.5" />
@@ -149,7 +153,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </p>
         </section>
 
-        {/* Table of Contents */}
         <nav
           aria-label="Table of Contents"
           className="bg-white border border-stone-200 rounded-2xl p-5 space-y-3"
@@ -180,7 +183,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </ul>
         </nav>
 
-        {/* Value-First Sections */}
         <article className="space-y-8">
           {guide.sections.map((sec, idx) => (
             <section
@@ -204,7 +206,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           ))}
         </article>
 
-        {/* Embedded Recommended Product Boxes (CatVills-style Value -> Amazon CTA) */}
         {recommendedProducts.length > 0 && (
           <section id="recommended-picks" className="space-y-5 pt-4 border-t border-stone-200 scroll-mt-24">
             <div className="space-y-1">
@@ -287,7 +288,6 @@ export default async function GuideDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        {/* FAQs */}
         {guide.faqs && guide.faqs.length > 0 && (
           <section className="bg-white border border-stone-200 rounded-3xl p-6 md:p-8 space-y-5">
             <h2 className="text-xl font-extrabold text-stone-900">
